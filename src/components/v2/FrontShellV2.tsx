@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ChevronDown, LogIn, LogOut, Search, Settings, Star } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { DEV_BYPASS_COOKIE } from "@/lib/app-config";
+import { Logo } from "@/components/Logo";
 
 type NavMenuItem = { id: string; label: string; count?: string; href: string };
 type NavItem = { id: string; label: string; href?: string; menu?: NavMenuItem[]; highlight?: boolean };
@@ -125,7 +126,7 @@ export function FrontHeaderV2() {
   return (
     <header className={`fo-header${scrolled ? " scrolled" : ""}`}>
       <Link href="/" className="fo-brand" style={{ textDecoration: "none", color: "inherit" }}>
-        <div className="fo-brand-mark">M</div>
+        <Logo size={30} />
         <div className="fo-brand-name">
           MoroccoTopDestinations
           <span>moroccotopdestinations.com</span>
