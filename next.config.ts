@@ -15,6 +15,7 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  basePath: process.env.ABC_BASE_PATH || undefined,
   images: {
     unoptimized: true,
   },
