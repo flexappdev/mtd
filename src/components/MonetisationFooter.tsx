@@ -53,7 +53,7 @@ export default function MonetisationFooter({
             {brand}
           </p>
           <a
-            href={cta.href}
+            href={cta.href.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${cta.href}` : cta.href}
             rel={cta.href.startsWith("http") ? "sponsored noopener" : undefined}
             className="inline-flex items-center gap-2 rounded bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-100 dark:text-zinc-900"
           >
