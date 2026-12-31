@@ -16,6 +16,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   basePath: process.env.ABC_BASE_PATH || undefined,
+  // Plain <a> links and built URLs need the prefix too; empty on Vercel.
+  env: { NEXT_PUBLIC_BASE_PATH: process.env.ABC_BASE_PATH || "" },
   images: {
     unoptimized: true,
   },
