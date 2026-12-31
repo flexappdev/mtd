@@ -16,6 +16,15 @@ import {
 
 export const revalidate = 3600;
 
+// Only known places exist. Without this, an unknown slug streamed the
+// "Page not found" page with status 200 (loading.tsx starts the response first).
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  const slugs = new Set([...DESTINATIONS.map((d) => d.id), ...MOROCCO_PLACES.map((x) => x.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const v2 = DESTINATIONS.find((d) => d.id === slug);
