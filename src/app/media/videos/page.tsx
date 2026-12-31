@@ -20,7 +20,6 @@ export default function MediaVideosPage() {
         tagline="Walking tours, drone shots, sunrise dunes and food stories — curated from Morocco creators."
         stats={[
           { label: "Featured", value: FEATURED_VIDEOS.length },
-          { label: "Library", value: "10,000+" },
         ]}
       />
 

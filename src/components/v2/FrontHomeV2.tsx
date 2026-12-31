@@ -135,7 +135,7 @@ export function FrontHomeV2({ destinations = DESTINATIONS }: { destinations?: De
         ))}
       </Row>
 
-      <Row title="From Siems Production" sub={`${FEATURED_VIDEOS.length} of 10,000 episodes · youtube.com/user/siemsproduction`}>
+      <Row title="Morocco on video" sub={`${FEATURED_VIDEOS.length} picks from creators on YouTube`}>
         {FEATURED_VIDEOS.map((v) => (
           <Tile
             key={v.id}
@@ -150,7 +150,7 @@ export function FrontHomeV2({ destinations = DESTINATIONS }: { destinations?: De
         ))}
       </Row>
 
-      <Row title="Top 100s" sub={`${LISTS.length} ranked lists · 10,000+ entries`}>
+      <Row title="Top 100s" sub={`${LISTS.length} ranked lists`}>
         {LISTS.slice(0, 10).map((l) => (
           <Tile
             key={l.id}
@@ -227,8 +227,8 @@ export function FrontHomeV2({ destinations = DESTINATIONS }: { destinations?: De
             style={{ backgroundImage: `url(${img("promo-lists", 720, 405)})`, position: "absolute", inset: 0 }}
           />
           <div className="body">
-            <h4>10,000+ ranked entries</h4>
-            <p>Every sight, hotel, restaurant scored across {LISTS.length} top-N lists.</p>
+            <h4>{LISTS.length} ranked lists</h4>
+            <p>Places, hotels, sights and restaurants, ranked.</p>
           </div>
         </Link>
         <Link href="/media/videos" className="fo-promo" style={{ textDecoration: "none", color: "inherit" }}>
@@ -237,8 +237,8 @@ export function FrontHomeV2({ destinations = DESTINATIONS }: { destinations?: De
             style={{ backgroundImage: `url(${img("promo-videos", 720, 405)})`, position: "absolute", inset: 0 }}
           />
           <div className="body">
-            <h4>10,000 Morocco videos</h4>
-            <p>335 from Siems Production, the rest from the wider community.</p>
+            <h4>{FEATURED_VIDEOS.length} Morocco videos</h4>
+            <p>Picked from creators on YouTube.</p>
           </div>
         </Link>
         <Link href="/random" className="fo-promo" style={{ textDecoration: "none", color: "inherit" }}>

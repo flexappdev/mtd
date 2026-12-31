@@ -8,7 +8,7 @@ import MonetisationFooter from "@/components/MonetisationFooter";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { DESTINATIONS, TOTAL_RANKED } from "@/lib/mtd-v2/seed";
+import { DESTINATIONS, FEATURED_VIDEOS, HOTELS, LISTS, TOTAL_RANKED } from "@/lib/mtd-v2/seed";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -38,7 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.className} mtd-v2`}>
         <GoogleAnalytics />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <FrontHeaderV2 />
+          <FrontHeaderV2
+            counts={{
+              "/places/hotels": HOTELS.length,
+              "/lists/all": LISTS.length,
+              "/media/videos": FEATURED_VIDEOS.length,
+            }}
+          />
           {children}
           <MonetisationFooter
             archetype="place"
@@ -47,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             disclosure="Booking.com / Expedia / Agoda hotel links and Amazon product links (tag fs08-21) pay us a small commission on qualifying actions. See /legal/affiliates."
           />
           <AffiliateDisclosure />
-          <StickyFooter destinations={DESTINATIONS.length} totalRanked={TOTAL_RANKED} />
+          <StickyFooter destinations={DESTINATIONS.length} totalRanked={TOTAL_RANKED} videos={FEATURED_VIDEOS.length} />
           <ConsentBanner />
         </ThemeProvider>
       </body>

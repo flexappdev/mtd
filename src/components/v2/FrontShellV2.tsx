@@ -20,7 +20,7 @@ const NAV: NavItem[] = [
       { id: "regions", label: "Regions", count: "5", href: "/places/regions" },
       { id: "cities", label: "Cities", count: "14", href: "/places/cities" },
       { id: "sights", label: "Sights", count: "212", href: "/places/sights" },
-      { id: "hotels", label: "Hotels", count: "10,000", href: "/places/hotels" },
+      { id: "hotels", label: "Hotels", href: "/places/hotels" },
       { id: "restaurants", label: "Restaurants", count: "480", href: "/places/restaurants" },
     ],
   },
@@ -33,7 +33,7 @@ const NAV: NavItem[] = [
       { id: "cities", label: "Top 50 cities", count: "50", href: "/lists/cities" },
       { id: "hotels", label: "Top 100 hotels", count: "100", href: "/lists/hotels" },
       { id: "food", label: "Top 100 restaurants", count: "100", href: "/lists/food" },
-      { id: "all", label: "All lists", count: "10k+", href: "/lists/all" },
+      { id: "all", label: "All lists", href: "/lists/all" },
     ],
   },
   { id: "wiki", label: "Wiki", href: "/wiki" },
@@ -45,7 +45,7 @@ const NAV: NavItem[] = [
     menu: [
       { id: "images", label: "Images", count: "4,200", href: "/media/images" },
       { id: "audio", label: "Audio", count: "120", href: "/media/audio" },
-      { id: "videos", label: "Videos", count: "10,000", href: "/media/videos" },
+      { id: "videos", label: "Videos", href: "/media/videos" },
       { id: "map", label: "Map", count: "live", href: "/media/map" },
       { id: "pdf", label: "PDFs", count: "32", href: "/media/pdf" },
     ],
@@ -69,7 +69,8 @@ type SessionState =
   | { kind: "anon" }
   | { kind: "user"; email: string };
 
-export function FrontHeaderV2() {
+/** `counts` holds the real totals, keyed by menu link, so they follow the data. */
+export function FrontHeaderV2({ counts }: { counts: Record<string, number> }) {
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<SessionState>({ kind: "loading" });
   const router = useRouter();
@@ -172,7 +173,7 @@ export function FrontHeaderV2() {
                 {n.menu.map((m) => (
                   <Link key={m.id} href={m.href}>
                     {m.label}
-                    {m.count && <span className="count">{m.count}</span>}
+                    {(counts[m.href] ?? m.count) && <span className="count">{counts[m.href] ?? m.count}</span>}
                   </Link>
                 ))}
               </div>
@@ -238,9 +239,11 @@ const SCROLLER_KEY = "mtd:scroller-mode";
 export function StickyFooter({
   destinations,
   totalRanked,
+  videos,
 }: {
   destinations: number;
   totalRanked: number;
+  videos: number;
 }) {
   const [scrollerMode, setScrollerMode] = useState(false);
 
@@ -285,7 +288,7 @@ export function StickyFooter({
             <b>{totalRanked.toLocaleString()}</b> ranked
           </span>
           <span>
-            <b>10,000</b> videos
+            <b>{videos}</b> videos
           </span>
         </div>
       </div>
