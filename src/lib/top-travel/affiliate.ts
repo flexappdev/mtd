@@ -40,7 +40,8 @@ export function gygUrl(query: string, cmp: string): string {
 /** First-party tracked hop: /go logs {dest, kind, item} then 302s to `url`. */
 export function tracked(url: string, meta: { dest: string; kind: "hotel" | "tour"; item: string }): string {
   const p = new URLSearchParams({ u: url, d: meta.dest, k: meta.kind, i: meta.item });
-  return `/go?${p.toString()}`;
+  // The prefix is set only behind the mm4 front door; empty on Vercel.
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/go?${p.toString()}`;
 }
 
 export function networkForUrl(raw: string): Network | null {
